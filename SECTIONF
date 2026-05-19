@@ -1,0 +1,82 @@
+#include <iostream>
+#include <algorithm> 
+#include <iterator> 
+
+using namespace std;
+
+int main() {
+    // PA0601: Declare an array 
+    // PA0602: Initialise an array
+    int numbers[10] = {50, 10, 30, 20, 40}; 
+    int currentSize = 5;
+    int capacity = 10;
+
+    // PA0603: Use a pointer to an array
+    int* ptr = numbers; 
+
+    // PA0604: Access elements using indexes
+    // PA0605: Access the values
+    cout << "First element (index 0): " << numbers[0] << endl;
+
+    // PA0606: Add elements to an array (at the end)
+    if (currentSize < capacity) {
+        numbers[currentSize] = 60;
+        currentSize++;
+    }
+
+    // PA0607: Print array elements
+    // PA0612: Looping through arrays
+    cout << "Current Array: ";
+    for (int i = 0; i < currentSize; i++) {
+        cout << numbers[i] << " ";
+    }
+    cout << endl;
+
+    // PA0608: Delete elements (deleting index 1 - the value 10)
+    for (int i = 1; i < currentSize - 1; i++) {
+        numbers[i] = numbers[i + 1];
+    }
+    currentSize--;
+
+    // PA0609: Find minimum and maximum values
+    int maxVal = numbers[0];
+    int minVal = numbers[0];
+    for (int i = 1; i < currentSize; i++) {
+        if (numbers[i] > maxVal) maxVal = numbers[i];
+        if (numbers[i] < minVal) minVal = numbers[i];
+    }
+    cout << "Min: " << minVal << ", Max: " << maxVal << endl;
+
+    // PA0610: Copy an array
+    int copyArray[10];
+    for (int i = 0; i < currentSize; i++) {
+        copyArray[i] = numbers[i];
+    }
+
+    // PA0611: Sort arrays
+    sort(numbers, numbers + currentSize);
+    cout << "Sorted Array: ";
+    for (int i = 0; i < currentSize; i++) cout << numbers[i] << " ";
+    cout << endl;
+
+    // PA0613: Check if arrays are equal
+    bool isEqual = equal(numbers, numbers + currentSize, copyArray);
+    cout << "Arrays equal after sorting one? " << (isEqual ? "Yes" : "No") << endl;
+
+    // PA0614: Search arrays (searching for value 30)
+    int target = 30;
+    bool found = false;
+    for (int i = 0; i < currentSize; i++) {
+        if (numbers[i] == target) {
+            cout << "Found " << target << " at index " << i << endl;
+            found = true;
+            break;
+        }
+    }
+
+    // PA0615: Fill arrays (resetting the copyArray with 0s)
+    fill(copyArray, copyArray + 10, 0);
+    cout << "CopyArray after fill: " << copyArray[0] << " " << copyArray[1] << "..." << endl;
+
+    return 0;
+}
